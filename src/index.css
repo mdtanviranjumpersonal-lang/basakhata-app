@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Hind Siliguri", system-ui, -apple-system, sans-serif;
+  --font-bengali: "Hind Siliguri", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-brand: #0F5C4D;
+  --color-brand-hover: #0B463B;
+  --color-brand-soft: #EAF4F2;
+  --color-canvas: #F6F7F8;
+  --color-surface: #FFFFFF;
+  --color-line: #E5E7EB;
+  --color-ink: #111827;
+  --color-muted: #5B6472;
+  --color-due: #B91C1C;
+  --color-due-soft: #FEE2E2;
+  --color-paid: #15803D;
+  --color-paid-soft: #DCFCE7;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  html[lang="bn"] {
+    font-family: var(--font-bengali);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid #0F5C4D;
+    outline-offset: 2px;
+  }
+}
+
+/* Smooth subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #D1D5DB;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9CA3AF;
+}
+
+/* Print-only locked receipt surface */
+.print-receipt-root {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .app-shell-screen,
+  .no-print {
+    display: none !important;
+  }
+
+  .print-receipt-root {
+    display: block !important;
+    width: 100% !important;
+  }
+
+  .print-receipt-image {
+    width: 100% !important;
+    max-width: 760px !important;
+    height: auto !important;
+    margin: 0 auto !important;
+    display: block !important;
+    border: 1px solid #e5e7eb !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
